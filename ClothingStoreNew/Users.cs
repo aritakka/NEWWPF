@@ -17,22 +17,17 @@ namespace ClothingStoreNew
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public Users()
         {
-            this.CartItems = new HashSet<CartItems>();
-            this.Orders = new HashSet<Orders>();
-            this.Reviews = new HashSet<Reviews>();
+            this.Customers = new HashSet<Customers>();
         }
     
         public int Id { get; set; }
-        public string Email { get; set; }
+        public string UserName { get; set; }
         public string PasswordHash { get; set; }
-        public string FullName { get; set; }
-        public string Role { get; set; }
+        public string Email { get; set; }
+        public Nullable<int> RoleId { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<CartItems> CartItems { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Orders> Orders { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Reviews> Reviews { get; set; }
+        public virtual ICollection<Customers> Customers { get; set; }
+        public virtual Roles Roles { get; set; }
     }
 }
